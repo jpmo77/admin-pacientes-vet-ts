@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seguimiento de pacientes | Veterinaria</title>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-800">
+      <header class="container mx-auto px-4 pt-12 text-center sm:pt-16">
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-indigo-600">Veterinaria</p>
+        <h1 class="mt-2 text-4xl font-black sm:text-5xl">Seguimiento de pacientes</h1>
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">Registra la información de cada paciente y administra sus citas desde un solo lugar.</p>
+      </header>
+
+      <main class="container mx-auto mt-10 grid gap-10 px-4 pb-12 lg:grid-cols-5">
+          <section class="lg:col-span-2" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario" class="text-3xl font-black">Registrar paciente</h2>
+            <p class="mt-2 text-slate-600">Todos los campos son obligatorios.</p>
+
+            <div id="notificaciones" class="mt-5" aria-live="polite" aria-atomic="true"></div>
+
+            <p id="estado-edicion" class="mt-5 rounded-md bg-indigo-100 p-3 text-sm font-bold text-indigo-900" hidden>
+              Estás editando un registro. Guarda los cambios o cancela la edición.
+            </p>
+
+            <form 
+                id="formulario-cita"
+                class="mt-5 rounded-xl bg-white px-5 py-8 shadow-sm ring-1 ring-slate-200 transition sm:px-8"
+                novalidate
+            >
+                <div class="mb-5">
+                    <label for="paciente" class="block text-gray-700 uppercase font-bold text-sm">
+                        Nombre Paciente:
+                    </label>
+                    <input
+                        class="border-2 w-full p-2 mt-2 placeholder-gray-400 rounded-md"
+                        type="text"
+                        id="paciente"
+                        placeholder="Nombre Paciente"
+                        name="paciente"
+                        required
+                        maxlength="60"
+                        aria-describedby="error-paciente"
+                    />
+                    <p id="error-paciente" class="mt-1 min-h-5 text-sm font-medium text-red-600" aria-live="polite"></p>
+                </div>
+
+                <div class="mb-5">
+                    <label for="propietario" class="block text-gray-700 uppercase font-bold text-sm">
+                        Nombre Propietario:
+                    </label>
+                    <input
+                        class="border-2 w-full p-2 mt-2 placeholder-gray-400 rounded-md"
+                        type="text"
+                        id="propietario"
+                        placeholder="Nombre Propietario"
+                        name="propietario"
+                        required
+                        maxlength="60"
+                        aria-describedby="error-propietario"
+                    />
+                    <p id="error-propietario" class="mt-1 min-h-5 text-sm font-medium text-red-600" aria-live="polite"></p>
+                </div>
+                <div class="mb-5">
+                    <label for="email" class="block text-gray-700 uppercase font-bold text-sm">
+                        Email Contacto
+                    </label>
+                    <input
+                        class="border-2 w-full p-2 mt-2 placeholder-gray-400 rounded-md"
+                        type="email"
+                        id="email"
+                        placeholder="E-mail Contacto"
+                        name="email"
+                        required
+                        maxlength="120"
+                        aria-describedby="error-email"
+                    />
+                    <p id="error-email" class="mt-1 min-h-5 text-sm font-medium text-red-600" aria-live="polite"></p>
+                </div>
+
+                <div class="mb-5">
+                    <label for="fecha" class="block text-gray-700 uppercase font-bold text-sm">
+                        Fecha Alta
+                    </label>
+                    <input
+                        class="border-2 w-full p-2 mt-2 placeholder-gray-400 rounded-md"
+                        type="date"
+                        id="fecha"
+                        name="fecha"
+                        required
+                        aria-describedby="error-fecha"
+                    />
+                    <p id="error-fecha" class="mt-1 min-h-5 text-sm font-medium text-red-600" aria-live="polite"></p>
+                </div>
+
+                <div class="mb-5">
+                    <label for="sintomas" class="block text-gray-700 uppercase font-bold text-sm">
+                        Síntomas
+                    </label>
+                    <textarea
+                        class="border-2 w-full p-2 mt-2 placeholder-gray-400 rounded-md"
+                        id="sintomas"
+                        name="sintomas"
+                        placeholder="Síntomas del Paciente"
+                        required
+                        maxlength="500"
+                        aria-describedby="error-sintomas"
+                    ></textarea>
+                    <p id="error-sintomas" class="mt-1 min-h-5 text-sm font-medium text-red-600" aria-live="polite"></p>
+                </div>
+
+                <div class="flex flex-col gap-3 sm:flex-row">
+                  <input
+                      type="submit"
+                      class="w-full cursor-pointer rounded-lg bg-indigo-600 p-3 font-bold uppercase text-white transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
+                      value="Registrar paciente"
+                  />
+                  <button id="cancelar-edicion" type="button" class="w-full rounded-lg border border-slate-300 p-3 font-bold uppercase text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2" hidden>
+                    Cancelar
+                  </button>
+                </div>
+              </form>
+          </section>
+
+          <section class="lg:col-span-3 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto lg:pr-2" aria-labelledby="titulo-listado">
+              <h2 id="titulo-listado" class="text-3xl font-black">Pacientes registrados</h2>
+              <p class="mt-2 text-slate-600">Edita o elimina los registros cuando lo necesites.</p>
+              <div id="citas" class="mt-6 space-y-5"></div>
+          </section>
+      </main>
+    <script type="module" src="/src/app.ts"></script>
+  </body>
+</html>
